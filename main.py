@@ -18,7 +18,7 @@ rooms_lock = asyncio.Lock()
 @app.get("/")
 async def root():
     # просто перенаправимо на статичний файл
-    return HTMLResponse(open("static/index.html", "r", encoding="utf-8").read())
+    return HTMLResponse(open("index.html", "r", encoding="utf-8").read())
 
 @app.websocket("/ws")
 async def websocket_endpoint(ws: WebSocket):
@@ -125,4 +125,5 @@ async def remove_from_room(room: str, ws: WebSocket, announce_username: str = No
 
 def now_iso():
     return datetime.utcnow().isoformat() + "Z"
+
 
